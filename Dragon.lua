@@ -1,4 +1,3 @@
-
 local S = 20
 
 loadstring(game:HttpGet('https://raw.githubusercontent.com/sametcetinkaya1447/planecrazy2/refs/heads/main/folder/pcutils.lua'))()
@@ -1227,17 +1226,12 @@ status.Text = "Sending configs..."
 for i = 1, count do
     local job, model = jobsData[i], targets[i].model
     task.spawn(function()
-        local c = model:WaitForChild("Configuration", 3)
-        local o = c and {
-            c:WaitForChild("Size X", 3),
-            c:WaitForChild("Size Y", 3),
-            c:WaitForChild("Size Z", 3),
-        }
         local v = {toGrid(job.x), toGrid(job.y), toGrid(job.z)}
+        -- UpdateValue takes {block, index}: 2 = Size X, 3 = Size Y, 4 = Size Z
         for k = 1, 3 do
-            cfg.got(o and o[k] and pcall(function()
-                UpdateValue:FireServer(v[k], o[k])
-            end) or false)
+            cfg.got(pcall(function()
+                UpdateValue:FireServer(v[k], {model, k + 1})
+            end))
         end
     end)
     if i % 100 == 0 then task.wait() end
